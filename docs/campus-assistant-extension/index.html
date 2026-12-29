@@ -204,18 +204,56 @@
 
             <div class="important-note">
                 <p>
-                    <strong>Important:</strong> since version 1.3.0, every
-                    time you sign in to Anótate en la Lista in a browser with
-                    this extension, it hands your registry session to Tether,
-                    also when you opened the registry on your own. The
-                    registry's sign-in page shows a notice that says so. If
-                    you do not want to hand it over, turn the extension off
-                    before you sign in. The only exception is an encrypted
-                    export, whose session is never sent to Tether. In earlier
-                    versions the extension hands over a session only in a sync
-                    that you start from Tether.
+                    <strong>Important:</strong> once you agree, every time
+                    somebody signs in to Anótate en la Lista in this browser,
+                    the extension hands the registry session to Tether, also
+                    when they opened the registry on their own. The extension
+                    asks you first (see <a href="#your-consent">Your Consent</a>),
+                    and the registry's sign-in page shows a notice each time.
+                    The only exception is an encrypted export, whose session
+                    is never sent to Tether.
                 </p>
             </div>
+
+            <h2 id="your-consent">Your Consent</h2>
+            <p>
+                Since version 1.7.0 the extension asks before it handles any of
+                your data, on the registry's page or in its own window, with
+                two buttons: "Acepto" (I agree) and "Ahora no" (not now).
+            </p>
+            <ul>
+                <li>
+                    <strong>Until you agree</strong> it reads, fills in and
+                    sends nothing. If you started a sync from Tether, your
+                    Tether access token and the school's identifiers wait in
+                    the browser's memory, unused, while you decide.
+                </li>
+                <li>
+                    <strong>If you say no</strong>, a sync or an export you had
+                    started is cancelled, and the Tether page is told so. You
+                    can still use the registry as always.
+                </li>
+                <li>
+                    <strong>It asks once per browser.</strong> If several
+                    people share the browser, the answer covers them all. It
+                    asks again if what is done with the data changes.
+                </li>
+                <li>
+                    <strong>An encrypted export asks separately.</strong>
+                    Agreeing to it does not agree to hand over your session.
+                </li>
+                <li>
+                    <strong>To withdraw your consent</strong>, turn the
+                    extension off or remove it. Removing it also deletes your
+                    answer. A session handed over before that ends by itself,
+                    in about one hour.
+                </li>
+            </ul>
+            <p>
+                Versions 1.3.0 to 1.6.6 were never published in the Chrome Web Store.
+                Earlier versions do not ask: they hand over a session only in a
+                sync that you start from Tether.
+            </p>
 
             <h2>What the Extension Does</h2>
             <p>
@@ -226,7 +264,7 @@
             <ul>
                 <li>
                     <strong>Hands your session to Tether</strong> after you
-                    sign in. Tether asks the registry which schools the
+                    sign in, once you have agreed. Tether asks the registry which schools the
                     account covers, reads their waiting lists and updates the
                     school's CRM (see <a href="#what-tether-does">What Tether Does With the Session and the Encrypted Export</a>).
                 </li>
@@ -417,6 +455,9 @@
                 <li>
                     <strong>Records of the extension's own work</strong>
                     <ul>
+                        <li>
+                            <strong>Your answer:</strong> whether you agreed, and when, on your computer.
+                        </li>
                         <li>
                             <strong>Last reading:</strong> how it went and its counts, in session storage.
                         </li>
@@ -839,6 +880,11 @@
                         <td>Automatic, or by uninstalling</td>
                     </tr>
                     <tr>
+                        <td>Your answer to the extension's question</td>
+                        <td>Until you change it, or until the extension is uninstalled</td>
+                        <td>By uninstalling</td>
+                    </tr>
+                    <tr>
                         <td>Diagnostic messages</td>
                         <td>Until the page or the browser closes</td>
                         <td>Automatic (browser console only)</td>
@@ -852,6 +898,10 @@
                 <li>
                     <strong>Access:</strong> View all data stored by the
                     extension (via browser DevTools → Application → Storage)
+                </li>
+                <li>
+                    <strong>Withdrawal:</strong> Withdraw your consent by
+                    turning the extension off or uninstalling it
                 </li>
                 <li>
                     <strong>Deletion:</strong> Clear all data stored by the
