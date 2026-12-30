@@ -187,101 +187,140 @@
             <h1>Privacy Policy - Tether: Campus Assistant</h1>
 
             <div class="metadata">
-                <p><strong>Last Updated:</strong> December 11, 2026</p>
-                <p><strong>Version:</strong> 1.3.0</p>
+                <p><strong>Last Updated:</strong> December 29, 2026</p>
+                <p><strong>Version:</strong> 1.4.0</p>
             </div>
 
             <h2>Overview</h2>
             <p>
                 Tether: Campus Assistant is a browser extension developed by
-                Tether Education. It lets staff of schools and school networks
-                that use Tether's CRM or Tether's network dashboard sync a
-                school's session on
+                Tether Education for the staff of schools and school networks
+                that use Tether. It connects a school's waiting lists on
                 <strong>Anótate en la Lista</strong>, the Chilean Ministry of
                 Education's public waiting-list registry (Registro Público
-                Digital), with Tether, so that Tether can read the school's
-                waiting lists and record in the registry the list actions the
-                school takes in Tether (see
-                <a href="#what-tether-does">What Tether Does With the Session
-                and the Export</a>). The extension itself only reads. From
-                version 1.1.0 it can also
-                <strong>export</strong> a school's waiting lists to Tether,
-                for schools that prefer not to give Tether their password:
-                the person signs in to the registry themselves, and Tether
-                receives only an encrypted copy of the lists.
+                Digital), with Tether. It is not an extension of the Ministry
+                of Education.
             </p>
 
             <div class="important-note">
                 <p>
-                    <strong>Important:</strong> The extension works only
-                    together with Tether's web applications, for people who
-                    have a Tether account with access to the school. Without
-                    one, it does nothing. It is distributed through the Chrome
-                    Web Store.
+                    <strong>Important:</strong> once you agree, every time
+                    somebody signs in to Anótate en la Lista in this browser,
+                    the extension hands the registry session to Tether, also
+                    when they opened the registry on their own. The extension
+                    asks you first (see <a href="#your-consent">Your Consent</a>),
+                    and the registry's sign-in page shows a notice each time.
+                    The only exception is an encrypted export, whose session
+                    is never sent to Tether.
                 </p>
             </div>
 
+            <h2 id="your-consent">Your Consent</h2>
+            <p>
+                Since version 1.7.0 the extension asks before it handles any of
+                your data, on the registry's page or in its own window, with
+                two buttons: "Acepto" (I agree) and "Ahora no" (not now).
+            </p>
+            <ul>
+                <li>
+                    <strong>Until you agree</strong> it reads, fills in and
+                    sends nothing. If you started a sync from Tether, your
+                    Tether access token and the school's identifiers wait in
+                    the browser's memory, unused, while you decide.
+                </li>
+                <li>
+                    <strong>If you say no</strong>, a sync or an export you had
+                    started is cancelled, and the Tether page is told so. You
+                    can still use the registry as always.
+                </li>
+                <li>
+                    <strong>It asks once per browser.</strong> If several
+                    people share the browser, the answer covers them all. It
+                    asks again if what is done with the data changes.
+                </li>
+                <li>
+                    <strong>An encrypted export asks separately.</strong>
+                    Agreeing to it does not agree to hand over your session.
+                </li>
+                <li>
+                    <strong>To withdraw your consent</strong>, turn the
+                    extension off or remove it. Removing it also deletes your
+                    answer. A session handed over before that ends by itself,
+                    in about one hour.
+                </li>
+            </ul>
+            <p>
+                Versions 1.3.0 to 1.6.6 were never published in the Chrome Web Store.
+                Earlier versions do not ask: they hand over a session only in a
+                sync that you start from Tether.
+            </p>
+
             <h2>What the Extension Does</h2>
-            <p>A sync goes through these steps:</p>
-            <ol>
-                <li>
-                    In Tether (the CRM, or the network dashboard), you click
-                    "Sincronizar" for a school on the Anótate en la Lista
-                    integration page.
-                </li>
-                <li>
-                    The extension opens the registry's sign-in page in a new
-                    tab and types in the school's username and password, which
-                    are already saved in Tether.
-                </li>
-                <li>You solve the captcha and sign in.</li>
-                <li>
-                    The extension reads the session the registry gives you,
-                    asks the registry which schools that account covers, hands
-                    the session to Tether for those schools, closes the tab and
-                    tells the Tether page that the sync is done.
-                </li>
-            </ol>
             <p>
-                The extension captures a session only when you ask it to,
-                normally by starting a sync from Tether. If you open the
-                registry on your own, it shows a notice and captures nothing.
+                You always sign in on the registry's own page: you solve the
+                captcha and press its button. The extension never asks for a
+                password in its own window.
             </p>
-            <p>An export (since version 1.1.0) goes through these steps:</p>
-            <ol>
+            <ul>
                 <li>
-                    In Tether's network dashboard, you click the export
-                    button for a school on the Anótate en la Lista
-                    integration page. Tether gives the page a signed,
-                    short-lived permission (a "grant") for that school.
+                    <strong>Hands your session to Tether</strong> after you
+                    sign in, once you have agreed. Tether asks the registry which schools the
+                    account covers, reads their waiting lists and updates the
+                    school's CRM (see <a href="#what-tether-does">What Tether Does With the Session and the Encrypted Export</a>).
                 </li>
                 <li>
-                    The extension checks that the grant was signed by
-                    Tether and opens the registry's sign-in page in a new
-                    tab with <strong>nothing filled in</strong>: you type
-                    the school's username and password and solve the
-                    captcha.
+                    <strong>Sync from Tether.</strong> You click
+                    "Sincronizar" for a school in Tether's CRM or in Tether's
+                    network dashboard. The extension opens the registry's
+                    sign-in page in a new tab and types in the school's
+                    username and password, which are already saved in Tether.
+                    After you sign in, it hands the session over, closes the
+                    tab and tells the Tether page that the sync is done.
                 </li>
                 <li>
-                    In that tab, with the session the registry gives you,
-                    the extension reads the waiting lists of the schools
-                    the grant names and the account covers, one request at
-                    a time and read-only.
+                    <strong>Sign in with the saved login</strong> (since
+                    version 1.4.0). From the extension's window you go to the
+                    registry through a page of Tether's network dashboard. If
+                    you are signed in to Tether and may use a school's saved
+                    login, the extension types it in. Otherwise you type it.
                 </li>
                 <li>
-                    It packs the lists into a file, encrypts the file in
-                    the tab with Tether's public key (RSA-OAEP with
-                    SHA-256 and AES-256-GCM), hands the encrypted file to
-                    the Tether page and closes the tab. The page sends the
-                    file to Tether or offers it to you as a download. Only
-                    Tether's services can open it.
+                    <strong>Tells you what changed</strong> (since version
+                    1.5.0): how many lists Tether read and how many
+                    applications are new, accepted or changed. Counts only.
                 </li>
-            </ol>
-            <p>
-                In an export the extension asks Tether for no password and
-                no access token, and the registry session never leaves the
-                sign-in tab.
-            </p>
+                <li>
+                    <strong>Lets you offer a seat</strong> (since version
+                    1.6.0). It shows the courses with a free seat and the
+                    first applicant of each waiting list. If you confirm,
+                    Tether records the offer in the registry, and
+                    <strong>the registry tells the family</strong>. It uses
+                    your own Tether account, with your permissions in the CRM.
+                </li>
+                <li>
+                    <strong>Saves your lists in Excel</strong> (since version
+                    1.2.0). When you press the button, the extension reads the
+                    lists of the account's schools and saves them in a file on
+                    your computer. The file is <strong>not encrypted</strong>
+                    and holds personal data of applicants and guardians. The
+                    extension sends it to nobody. Keep it somewhere safe and
+                    delete it when you no longer need it.
+                </li>
+                <li>
+                    <strong>Encrypted export</strong> (since version 1.1.0),
+                    for schools that prefer to share neither their password
+                    nor their session. Tether's network dashboard gives the
+                    extension a signed, short-lived permission (a "grant") for
+                    the school. The extension checks that Tether signed it and
+                    opens the registry's sign-in page with
+                    <strong>nothing filled in</strong>. Once you are in, it
+                    reads the lists in that tab, read-only, encrypts them
+                    there with Tether's public key (RSA-OAEP with SHA-256 and
+                    AES-256-GCM) and hands only the encrypted file to the
+                    Tether page, which sends it to Tether or offers it to you
+                    as a download. Only Tether's services can open it.
+                </li>
+            </ul>
 
             <h2>Data the Extension Handles</h2>
 
@@ -292,22 +331,24 @@
                     (username and password)
                     <ul>
                         <li>
-                            <strong>Source:</strong> Tether's credential
-                            service, where the school's staff saved them. The
-                            extension requests them with your own Tether
-                            access, for the school you chose.
+                            <strong>Source:</strong> Tether's credential service, where the
+                            school's staff saved them. The extension requests them
+                            with your own Tether access.
                         </li>
                         <li>
-                            <strong>Use:</strong> Typed into the registry's
-                            sign-in form, so you do not have to. Sync only:
-                            an export never receives it, because you type it
-                            yourself.
+                            <strong>Use:</strong> Typed into the registry's sign-in form, in a sync or when
+                            you come from the extension's window. Never in an
+                            encrypted export.
                         </li>
                         <li>
-                            <strong>Storage:</strong> Held in the sign-in tab's
-                            memory during the sync.
-                            <strong>Never written to the browser's storage</strong>,
-                            and not sent anywhere else.
+                            <strong>Storage:</strong> Held in memory, for a minute at most in the extension and
+                            then in the sign-in page. <strong>Never written to the
+                            browser's storage</strong>, and not sent anywhere else.
+                            If the registry refuses a saved login, the extension
+                            keeps on your computer the identifier Tether gives that
+                            login, not the login, so that it is not tried again:
+                            the registry blocks an account after a few failed
+                            attempts.
                         </li>
                     </ul>
                 </li>
@@ -315,29 +356,27 @@
                     <strong>The registry session</strong> (a session token)
                     <ul>
                         <li>
-                            <strong>Source:</strong> The registry's answer to
-                            your sign-in.
+                            <strong>Source:</strong> The registry's answer to your sign-in, and the copy that
+                            the registry's own page keeps while you are signed in.
                         </li>
                         <li>
-                            <strong>Use:</strong> Used once to ask the
-                            registry's API which schools (RBD codes) the
-                            account covers, then, in a sync, sent to Tether's services with
-                            those school codes, which use it as described
-                            under <a href="#what-tether-does">What Tether
-                            Does With the Session and the Export</a>. In an
-                            export it is used in
-                            the sign-in tab to read the school's waiting
-                            lists and is <strong>never sent to
-                            Tether</strong>.
+                            <strong>Use:</strong> Sent to Tether after each sign-in, for the uses under
+                            <a href="#what-tether-does">What Tether Does With the Session and the Encrypted Export</a>, and to ask Tether what the reading found. Used in
+                            the registry's tab to ask the registry which schools the
+                            account covers and, in an Excel or encrypted export, to
+                            read their lists. The session of an encrypted export is
+                            <strong>never sent to Tether</strong>.
                         </li>
                         <li>
-                            <strong>Storage:</strong> Held in memory only.
-                            <strong>Never written to the browser's storage</strong>.
+                            <strong>Storage:</strong> Held in memory only. <strong>The extension never writes it
+                            to the browser's storage.</strong> It keeps a digest, from
+                            which the session cannot be worked out: of the last
+                            session, until the browser closes; and of the sessions
+                            of encrypted exports, for a week on your computer, so
+                            that they are never sent.
                         </li>
                         <li>
-                            <strong>Transmission:</strong> In a sync, to
-                            Tether's API endpoints, over HTTPS. In an export,
-                            only to the registry's API.
+                            <strong>Transmission:</strong> To Tether's API and the registry's API, over HTTPS.
                         </li>
                     </ul>
                 </li>
@@ -345,127 +384,109 @@
                     <strong>Your Tether access token</strong>
                     <ul>
                         <li>
-                            <strong>Source:</strong> The Tether page hands it
-                            to the extension when you start a sync. An
-                            export does not use it.
+                            <strong>Source:</strong> The Tether page where you start a sync, or the page of
+                            Tether's network dashboard that the extension opens to
+                            find a saved login or to offer a seat.
                         </li>
                         <li>
-                            <strong>Use:</strong> Authorizes the extension's
-                            requests to Tether's services as you, so Tether's
-                            own permissions decide what you may do.
+                            <strong>Use:</strong> Authorizes the extension's requests to Tether as you, so
+                            Tether's own permissions decide what you may see and do.
                         </li>
                         <li>
-                            <strong>Storage:</strong> Held in the extension's
-                            memory, tied to the sign-in tab, and discarded when
-                            that tab closes.
-                            <strong>Never written to the browser's storage</strong>.
+                            <strong>Storage:</strong> In the extension's session storage, which the browser keeps in memory and clears when it closes. In a sync it is removed when the sign-in tab
+                            closes. For offering seats it is used for about four
+                            minutes and replaced by the next one. For a saved login
+                            it is not kept. It is never written to disk.
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <strong>The school's waiting lists</strong> (export
-                    only, since version 1.1.0)
+                    <strong>The school's waiting lists</strong> (Excel and encrypted
+                    exports)
                     <ul>
                         <li>
-                            <strong>Source:</strong> The registry's API,
-                            read in the sign-in tab with the session you
-                            obtained by signing in.
+                            <strong>Source:</strong> The registry's API, read in the registry's tab with your
+                            session, when you ask for an export.
                         </li>
                         <li>
-                            <strong>Content:</strong> The school's programs
-                            and the applications on each waiting list, as
-                            the registry returns them. They include
-                            applicants' and guardians' personal data, such
-                            as names and identity numbers (RUN).
+                            <strong>Content:</strong> The school's courses and the applications on each list, as
+                            the registry returns them. They include applicants' and
+                            guardians' names, identity numbers (RUN), phone numbers
+                            and email addresses.
                         </li>
                         <li>
-                            <strong>Use:</strong> Packed into one file and
-                            encrypted with Tether's public key, in the
-                            sign-in tab, so the school's lists reach Tether
-                            without the school's password.
+                            <strong>Storage:</strong> Held in the tab's memory until the file is ready.
+                            <strong>Never written to the browser's storage.</strong>
+                            The Excel file stays in your downloads folder until you
+                            delete it.
                         </li>
                         <li>
-                            <strong>Storage:</strong> Held in the sign-in
-                            tab's memory until the encrypted file is handed
-                            over. <strong>Never written to the browser's
-                            storage</strong>.
-                        </li>
-                        <li>
-                            <strong>Transmission:</strong> Only the
-                            encrypted file, to the Tether page that asked
-                            for the export, which sends it to Tether's
-                            Integration Core over HTTPS or offers it to you
-                            as a download. The page can count what the file
-                            holds per school (programs and applications)
-                            but cannot read it.
+                            <strong>Transmission:</strong> Of an Excel export, none. Of an encrypted export, only the
+                            encrypted file, to the Tether page that asked for it,
+                            which can count what it holds per school but cannot
+                            read it.
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <strong>Export permission (grant)</strong>
+                    <strong>Seats to offer</strong> (since version 1.6.0)
                     <ul>
                         <li>
-                            A permission signed by Tether naming the school,
-                            its RBD codes, the person, an expiry and
-                            Tether's public encryption key. It is not a
-                            secret.
+                            <strong>Source:</strong> Tether's API, with your own Tether access, for the schools
+                            of the account you signed in with.
                         </li>
                         <li>
-                            <strong>Storage:</strong> In the browser's
-                            extension session storage while the export
-                            runs, removed when it ends or the sign-in tab
-                            closes.
+                            <strong>Content:</strong> The courses with a free seat, how many seats and
+                            applicants each has, and the name of the first applicant
+                            as Tether's CRM shows it to you.
+                        </li>
+                        <li>
+                            <strong>Storage:</strong> The name is held only while the extension's window is
+                            open. Of the last seat you offered, the extension keeps
+                            the request's and the school's identifiers, the course
+                            and how it went, in the extension's session storage, which the browser keeps in memory and clears when it closes.
+                        </li>
+                        <li>
+                            <strong>Transmission:</strong> When you confirm, the application, the course and the
+                            process are sent to Tether's API.
                         </li>
                     </ul>
                 </li>
                 <li>
-                    <strong>Sync context</strong>
-                    <ul>
-                        <li>Service identifier (the registry)</li>
-                        <li>School (campus) identifier and tenant code</li>
-                        <li>
-                            The sign-in page's address, related settings and
-                            the time of the sync
-                        </li>
-                        <li>
-                            <strong>Purpose:</strong> Tells the script on the
-                            sign-in tab which sync it belongs to, and routes
-                            the session to the right school.
-                        </li>
-                        <li>
-                            <strong>Storage:</strong> In the browser's
-                            extension storage: the sync in progress in session
-                            storage, removed when it is read; and a record of
-                            the last sync's context in local storage, replaced
-                            by the next sync and removed once it is 30 minutes
-                            old the next time the extension reads it. It is not
-                            encrypted and holds no password and no token.
-                        </li>
-                        <li><strong>Transmission:</strong> None beyond the identifiers sent with the session.</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Capture state</strong>
+                    <strong>Records of the extension's own work</strong>
                     <ul>
                         <li>
-                            The phase of the sync in progress, the site and a
-                            timestamp
+                            <strong>Your answer:</strong> whether you agreed, and when, on your computer.
                         </li>
                         <li>
-                            <strong>Storage:</strong> In memory only, until the
-                            sign-in tab closes.
+                            <strong>Last reading:</strong> how it went and its counts, in session storage.
                         </li>
-                        <li><strong>Transmission:</strong> None (local only)</li>
-                    </ul>
-                </li>
-                <li>
-                    <strong>Diagnostic messages</strong>
-                    <ul>
                         <li>
-                            The extension writes messages about its own
-                            operation to the browser's console.
+                            <strong>Last Excel file:</strong> its date, its number of applications and whether it was
+                            complete, on your computer.
                         </li>
-                        <li><strong>Transmission:</strong> None (local only)</li>
+                        <li>
+                            <strong>Sync in progress:</strong> the school's identifiers, the sign-in page's address, the
+                            settings and the time, in session storage until the
+                            registry answers the sign-in or the tab closes. A
+                            record of the last sync stays on your computer, is
+                            replaced by the next one, and is removed once it is 30
+                            minutes old the next time the extension reads it.
+                        </li>
+                        <li>
+                            <strong>Encrypted export in progress:</strong> the grant, which names the school, its RBD codes, the
+                            person, an expiry and Tether's public key, and is not a
+                            secret. In session storage until the export ends or the
+                            tab closes.
+                        </li>
+                        <li>
+                            <strong>Tabs:</strong> which tab you are signing in from, for 15 minutes, in
+                            session storage.
+                        </li>
+                        <li>
+                            <strong>Diagnostic messages:</strong> written to the browser's console. They are not sent
+                            anywhere.
+                        </li>
                     </ul>
                 </li>
             </ul>
@@ -475,17 +496,16 @@
                 <li>
                     <span class="cross-mark">❌</span> Your own passwords. The
                     only login it handles is the school's registry login
-                    described above.
+                    saved in Tether, described above.
                 </li>
                 <li>
                     <span class="cross-mark">❌</span> Personal information
                     about you (names, emails, addresses)
                 </li>
                 <li>
-                    <span class="cross-mark">❌</span> Waiting lists,
-                    applications or any applicant's or student's data,
-                    except in an export you start, as described above,
-                    which hands them to Tether only encrypted
+                    <span class="cross-mark">❌</span> Applicants' or guardians'
+                    data, except in an export you start and in the seats you
+                    ask to see, as described above
                 </li>
                 <li><span class="cross-mark">❌</span> Browsing history</li>
                 <li>
@@ -499,27 +519,30 @@
                 </li>
             </ul>
 
-            <h3 id="what-tether-does">What Tether Does With the Session and the Export</h3>
+            <h3 id="what-tether-does">What Tether Does With the Session and the Encrypted Export</h3>
             <p>
-                The extension itself only reads: it never changes anything
-                in Anótate en la Lista. Once it has handed the session over,
                 Tether keeps the session for as long as it lasts, about one
-                hour, and Tether's services use it for two things only:
+                hour. If you signed in on your own and no school of the
+                account has the sync turned on in Tether, Tether does not
+                keep it. Tether's services use it for two things only:
             </p>
             <ul>
                 <li>
                     <strong>Reading the lists:</strong> they read the waiting
-                    lists of the schools the account covers. Those lists
-                    include applicants' and guardians' names and identity
-                    numbers (RUN).
+                    lists of the schools the account covers, and update the
+                    school's CRM. Those lists include
+                    applicants' and guardians' names, identity numbers (RUN)
+                    and contact details.
                 </li>
                 <li>
                     <strong>Recording list actions:</strong> they record in
                     Anótate en la Lista the list actions that the school, or
                     Tether acting on the school's behalf under contract,
-                    takes in Tether. For example: delivering a seat to the
-                    next applicant on a list, or recording whether a family
-                    accepted a seat, declined it or did not answer. Because
+                    takes in Tether. For example: offering a seat to the next
+                    applicant on a list, or recording whether a family
+                    accepted a seat, declined it or did not answer. If the
+                    school has automatic offers turned on in Tether, freed
+                    seats are offered without asking you each time. Because
                     these actions are made with the school's session, the
                     registry records them as made by the account that signed
                     in.
@@ -528,46 +551,48 @@
             <p>
                 That reading and recording are done by Tether's services for
                 the school, not by this extension, and are not governed by
-                this policy. An export hands Tether no session, so nothing is
-                recorded in the registry from an export. Likewise, what
-                Tether does with an export once it has received it (opening
-                it and loading the school's lists) happens in Tether's
-                services, not in this extension.
+                this policy. An encrypted export hands Tether no session, so
+                nothing is recorded in the registry from one. What Tether does
+                with it once received (opening it and loading the school's
+                lists) also happens in Tether's services.
             </p>
 
             <h2>How We Use Your Data</h2>
             <p>
-                The data above is used <strong>exclusively</strong> to carry
-                out the sync you started:
+                The data above is used <strong>exclusively</strong> to connect
+                the school's waiting lists with Tether and to do what you ask
+                for in the extension:
             </p>
             <ol>
                 <li>
-                    <strong>Sign-in:</strong> Fill in the school's registry
-                    login for you
+                    <strong>Sign-in:</strong> Fill in the school's saved
+                    registry login for you
                 </li>
                 <li>
                     <strong>Hand-over:</strong> Deliver the resulting session
-                    to Tether for the schools the account covers, for the
-                    uses described under
+                    to Tether, for the uses described under
                     <a href="#what-tether-does">What Tether Does With the
-                    Session and the Export</a>
+                    Session and the Encrypted Export</a>
                 </li>
                 <li>
-                    <strong>Export:</strong> Read the school's waiting lists
-                    in the sign-in tab, encrypt them and hand the encrypted
-                    file to the Tether page
+                    <strong>Seats:</strong> Show you the seats you may offer,
+                    and send Tether the one you confirm
                 </li>
                 <li>
-                    <strong>Status:</strong> Tell the Tether page and you
-                    whether the sync or export finished
+                    <strong>Exports:</strong> Read the school's waiting lists
+                    and save them in Excel, or encrypt them for Tether
+                </li>
+                <li>
+                    <strong>Status:</strong> Tell you, and the Tether page
+                    that asked, how it went
                 </li>
             </ol>
             <p><strong>We do NOT:</strong></p>
             <ul>
                 <li>Sell or share data with third parties</li>
                 <li>Use data for advertising or marketing</li>
-                <li>Track your activity outside a sync</li>
-                <li>Keep data in the extension longer than a sync needs</li>
+                <li>Track your activity on the registry or on any other site</li>
+                <li>Keep data in the extension longer than stated under Data Retention</li>
             </ul>
 
             <h2>Data Sharing</h2>
@@ -579,8 +604,8 @@
                 <li>The extension (your browser)</li>
                 <li>
                     The registry itself, where you sign in, and its API, asked
-                    which schools the account covers and, in an export, for
-                    those schools' waiting lists:
+                    which schools the account covers and, in an Excel or
+                    encrypted export, for those schools' waiting lists:
                     <ul>
                         <li>
                             <code>https://registropublicodigital.mineduc.gob.cl</code>
@@ -602,8 +627,8 @@
                     </ul>
                 </li>
                 <li>
-                    The Tether page where you started the sync, by messages
-                    inside that page:
+                    The Tether pages where you start a sync or an export, or
+                    that the extension opens, by messages inside the page:
                     <ul>
                         <li>
                             Tether's CRM
@@ -623,7 +648,7 @@
             <h2>Permissions Justification</h2>
             <p>
                 The extension requests the following browser permissions. Each
-                is needed for the sync described above:
+                is needed for what is described above:
             </p>
 
             <table>
@@ -637,43 +662,44 @@
                 <tbody>
                     <tr>
                         <td><code>storage</code></td>
-                        <td>Keep the context of a sync or export</td>
+                        <td>Keep the state of a sync, an export or an offer</td>
                         <td>
-                            Tells the script on the sign-in tab which sync or
-                        export it belongs to. Holds no password and no token. Uses
-                            <code>chrome.storage.local</code> and
-                            <code>chrome.storage.session</code>.
+                            Holds the records described under Data the Extension
+                            Handles, in <code>chrome.storage.session</code> (memory)
+                            and <code>chrome.storage.local</code>. Your Tether access
+                            token is only in the first. Neither holds a password, the
+                            registry session, a name or an identity number.
                         </td>
                     </tr>
                     <tr>
                         <td><code>notifications</code></td>
-                        <td>Show how a sync went</td>
+                        <td>Show how a sync or an export went</td>
                         <td>
-                            Displays desktop notifications about a sync, such
-                            as when a session has been captured and handed to
-                            Tether.
+                            Displays desktop notifications that a session was handed to
+                            Tether in a sync, that an encrypted export is ready, or that
+                            the computer's clock is wrong and the export cannot start.
                         </td>
                     </tr>
                     <tr>
                         <td><code>tabs</code></td>
-                        <td>Open and close the sign-in tab</td>
+                        <td>Open and close the sign-in tabs</td>
                         <td>
-                            Opens the registry's sign-in page next to the
-                            Tether page, closes it when the sync or export finishes,
-                            sends the result to the Tether tab that started it,
-                            and discards the in-memory token or the export in
-                        progress when the sign-in tab closes.
+                            Opens the registry's sign-in page and the Tether page that
+                            finds a saved login, closes the tabs it opened, returns you
+                            to the registry's tab, sends a result to the Tether tab that
+                            asked, and forgets what it held for a tab when it closes.
                         </td>
                     </tr>
                     <tr>
                         <td><code>scripting</code></td>
-                        <td>Run the sync's scripts</td>
+                        <td>Run the extension's scripts</td>
                         <td>
-                            Registers the capture script on the registry's
-                            site, puts the messaging script into Tether CRM
-                            pages that were already open when the extension was
-                            installed or updated, and reads the sync's progress
-                            to show it in the popup.
+                            Registers the script that reads the registry's answer to a
+                            sign-in, puts the messaging script into Tether CRM pages
+                            that were already open when the extension was installed or
+                            updated, checks from the extension's window whether you are
+                            signed in to the registry in that tab, and runs the Excel
+                            export there when you press its button.
                         </td>
                     </tr>
                 </tbody>
@@ -701,7 +727,7 @@
                         <td><code>https://apirpd.mineduc.cl/*</code></td>
                         <td>
                             The registry's API: ask which schools the account
-                        covers and, in an export, read their waiting lists
+                            covers and, in an export, read their waiting lists
                         </td>
                     </tr>
                     <tr>
@@ -712,15 +738,12 @@
                         </td>
                     </tr>
                     <tr>
-                        <td><code>https://app.dev.tether.education/*</code></td>
-                        <td>Tether's test environment for the CRM</td>
-                    </tr>
-                    <tr>
                         <td><code>https://redes.tether.education/*</code></td>
                         <td>
                             Tether's network dashboard: receive the request to
-                        sync or export and report its result (a messaging script
-                            only)
+                            sync or export and report its result, and learn which
+                            saved login you may use and your Tether access (a
+                            messaging script only)
                         </td>
                     </tr>
                 </tbody>
@@ -733,16 +756,20 @@
             <h2>Security Measures</h2>
             <ul>
                 <li>
-                    <strong>Nothing sensitive is stored</strong>
+                    <strong>Nothing sensitive is written to disk</strong>
                     <ul>
                         <li>
-                            The school's login, the registry session and your
-                            Tether access token are held in memory only
+                            The school's login and the registry session are held
+                            in memory and never written to the browser's storage
                         </li>
                         <li>
-                            They are never written to the browser's storage,
-                            and the tokens are discarded when the sign-in tab
-                            closes
+                            Your Tether access token is kept in the extension's
+                            session storage, in memory, which only the extension's
+                            own pages can read
+                        </li>
+                        <li>
+                            The one exception is the Excel file, which you ask for
+                            and which stays on your computer
                         </li>
                     </ul>
                 </li>
@@ -763,9 +790,9 @@
                     <strong>Your own permissions apply</strong>
                     <ul>
                         <li>
-                            The extension calls Tether's services with your own
-                            access, so it can do only what your Tether account
-                            may do for that school
+                            The extension reads saved logins and offers seats with
+                            your own Tether access, so it can do only what your
+                            Tether account may do for that school
                         </li>
                     </ul>
                 </li>
@@ -789,36 +816,73 @@
                 <tbody>
                     <tr>
                         <td>School's registry login</td>
-                        <td>The duration of the sync</td>
+                        <td>Until it is typed in, a minute at most in the extension</td>
                         <td>Automatic (in memory only)</td>
                     </tr>
                     <tr>
-                        <td>Registry session and Tether access token</td>
-                        <td>Until the sign-in tab closes</td>
+                        <td>Registry session</td>
+                        <td>While you are signed in to the registry in that tab</td>
                         <td>Automatic (in memory only)</td>
+                    </tr>
+                    <tr>
+                        <td>Tether access token, in a sync</td>
+                        <td>Until the sign-in tab closes</td>
+                        <td>Automatic (session storage)</td>
+                    </tr>
+                    <tr>
+                        <td>Tether access token, to offer seats</td>
+                        <td>Used for about four minutes; until the next one or the browser closes</td>
+                        <td>Automatic (session storage)</td>
                     </tr>
                     <tr>
                         <td>Waiting lists read in an export</td>
-                        <td>Until the encrypted file is handed to the Tether page</td>
+                        <td>Until the file is ready</td>
                         <td>Automatic (in memory only)</td>
+                    </tr>
+                    <tr>
+                        <td>Excel file</td>
+                        <td>Until you delete it</td>
+                        <td>You delete it from your computer</td>
+                    </tr>
+                    <tr>
+                        <td>Names of applicants who can be offered a seat</td>
+                        <td>While the extension's window is open</td>
+                        <td>Automatic (in memory only)</td>
+                    </tr>
+                    <tr>
+                        <td>Last seat offered, last reading and its digest</td>
+                        <td>Until the next one or the browser closes</td>
+                        <td>Automatic (session storage)</td>
                     </tr>
                     <tr>
                         <td>Export permission (grant)</td>
                         <td>Until the export ends or the sign-in tab closes</td>
-                        <td>Automatic (extension session storage)</td>
+                        <td>Automatic (session storage)</td>
                     </tr>
                     <tr>
-                        <td>Sync context</td>
-                        <td>
-                            Until the next sync, or 30 minutes and the next
-                            read, or until the extension is uninstalled
-                        </td>
+                        <td>Digests of encrypted exports' sessions</td>
+                        <td>One week</td>
+                        <td>Automatic with the next one, or by uninstalling</td>
+                    </tr>
+                    <tr>
+                        <td>Identifiers of saved logins the registry refused</td>
+                        <td>The last 50, until the extension is uninstalled</td>
+                        <td>By uninstalling</td>
+                    </tr>
+                    <tr>
+                        <td>Date and count of the last Excel file</td>
+                        <td>Until the next one, or until the extension is uninstalled</td>
                         <td>Automatic, or by uninstalling</td>
                     </tr>
                     <tr>
-                        <td>Capture state</td>
-                        <td>Until the sign-in tab closes</td>
-                        <td>Automatic (in memory only)</td>
+                        <td>Record of the last sync</td>
+                        <td>Until the next sync, or 30 minutes and the next read, or until the extension is uninstalled</td>
+                        <td>Automatic, or by uninstalling</td>
+                    </tr>
+                    <tr>
+                        <td>Your answer to the extension's question</td>
+                        <td>Until you change it, or until the extension is uninstalled</td>
+                        <td>By uninstalling</td>
                     </tr>
                     <tr>
                         <td>Diagnostic messages</td>
@@ -836,8 +900,13 @@
                     extension (via browser DevTools → Application → Storage)
                 </li>
                 <li>
-                    <strong>Deletion:</strong> Clear all stored data by
-                    uninstalling the extension
+                    <strong>Withdrawal:</strong> Withdraw your consent by
+                    turning the extension off or uninstalling it
+                </li>
+                <li>
+                    <strong>Deletion:</strong> Clear all data stored by the
+                    extension by uninstalling it. Excel files you saved stay on
+                    your computer until you delete them
                 </li>
                 <li>
                     <strong>Transparency:</strong> Request information about
@@ -849,7 +918,9 @@
             <p>
                 This extension is for the staff of schools and school networks.
                 It is not directed at children under 13 years of age, and it
-                does not collect data from children.
+                collects nothing from them directly. The waiting lists it reads for a school are
+                about applicants, most of them minors: that is data the
+                registry already holds and the school works with.
             </p>
 
             <h2>Changes to This Policy</h2>
@@ -874,6 +945,12 @@
                 <li>General Data Protection Regulation (GDPR) principles</li>
             </ul>
 
+            <p>
+                The use of information received from Google APIs will adhere
+                to the Chrome Web Store User Data Policy, including the Limited
+                Use requirements.
+            </p>
+
             <h2>Contact Us</h2>
             <div class="contact-info">
                 <p><strong>Tether Education - CRM Development Team</strong></p>
@@ -887,7 +964,7 @@
             </div>
 
             <div class="footer">
-                <p><strong>Effective Date:</strong> December 11, 2026</p>
+                <p><strong>Effective Date:</strong> December 29, 2026</p>
                 <p>
                     <strong>Applicable to:</strong> Tether: Campus Assistant
                     v1.0.2 and above
