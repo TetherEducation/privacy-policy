@@ -188,7 +188,7 @@
 
             <div class="metadata">
                 <p><strong>Last Updated:</strong> December 30, 2026</p>
-                <p><strong>Version:</strong> 1.4.2</p>
+                <p><strong>Version:</strong> 1.4.3</p>
             </div>
 
             <h2>Overview</h2>
@@ -208,18 +208,19 @@
                     somebody signs in to Anótate en la Lista in this browser,
                     the extension hands the registry session to Tether, also
                     when they opened the registry on their own. The extension
-                    asks you first (see <a href="#your-consent">Your Consent</a>),
-                    and the registry's sign-in page shows a notice each time.
-                    The only exception is an encrypted export, whose session
-                    is never sent to Tether.
+                    asks you first, once (see <a href="#your-consent">Your Consent</a>),
+                    and does not repeat it at each sign-in. The only exception
+                    is an encrypted export, whose session is never sent to
+                    Tether.
                 </p>
             </div>
 
             <h2 id="your-consent">Your Consent</h2>
             <p>
                 Since version 1.7.0 the extension asks before it handles any of
-                your data, on the registry's page or in its own window, with
-                two buttons: "Acepto" (I agree) and "Ahora no" (not now).
+                your data, with two buttons: "Acepto" (I agree) and "Ahora no"
+                (not now). It asks as you add it to the browser or, if you did
+                not answer then, the first time your answer is needed.
             </p>
             <ul>
                 <li>
@@ -235,12 +236,14 @@
                 </li>
                 <li>
                     <strong>It asks once per browser.</strong> If several
-                    people share the browser, the answer covers them all. It
-                    asks again if what is done with the data changes.
+                    people share the browser, the answer covers them all: please
+                    tell them, because the sign-in page does not. It asks again
+                    if what is done with the data changes.
                 </li>
                 <li>
-                    <strong>An encrypted export asks separately.</strong>
-                    Agreeing to it does not agree to hand over your session.
+                    <strong>Your answer covers an encrypted export too.</strong>
+                    If you have not agreed, an export asks for itself alone,
+                    and agreeing to it does not agree to hand over your session.
                 </li>
                 <li>
                     <strong>To withdraw your consent</strong>, turn the
