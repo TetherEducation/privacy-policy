@@ -187,8 +187,8 @@
             <h1>Privacy Policy - Tether: Campus Assistant</h1>
 
             <div class="metadata">
-                <p><strong>Last Updated:</strong> December 29, 2026</p>
-                <p><strong>Version:</strong> 1.4.0</p>
+                <p><strong>Last Updated:</strong> December 30, 2026</p>
+                <p><strong>Version:</strong> 1.4.1</p>
             </div>
 
             <h2>Overview</h2>
@@ -386,7 +386,8 @@
                         <li>
                             <strong>Source:</strong> The Tether page where you start a sync, or the page of
                             Tether's network dashboard that the extension opens to
-                            find a saved login or to offer a seat.
+                            find a saved login, to offer a seat, or to renew your
+                            access when it runs out while you sign in during a sync.
                         </li>
                         <li>
                             <strong>Use:</strong> Authorizes the extension's requests to Tether as you, so
@@ -394,7 +395,8 @@
                         </li>
                         <li>
                             <strong>Storage:</strong> In the extension's session storage, which the browser keeps in memory and clears when it closes. In a sync it is removed when the sign-in tab
-                            closes. For offering seats it is used for about four
+                            closes. One obtained to offer seats, or to renew your
+                            access during a sync, is used for about four
                             minutes and replaced by the next one. For a saved login
                             it is not kept. It is never written to disk.
                         </li>
@@ -468,7 +470,7 @@
                         <li>
                             <strong>Sync in progress:</strong> the school's identifiers, the sign-in page's address, the
                             settings and the time, in session storage until the
-                            registry answers the sign-in or the tab closes. A
+                            sync ends or the tab closes. A
                             record of the last sync stays on your computer, is
                             replaced by the next one, and is removed once it is 30
                             minutes old the next time the extension reads it.
@@ -685,7 +687,7 @@
                         <td>Open and close the sign-in tabs</td>
                         <td>
                             Opens the registry's sign-in page and the Tether page that
-                            finds a saved login, closes the tabs it opened, returns you
+                            finds a saved login or renews your access, closes the tabs it opened, returns you
                             to the registry's tab, sends a result to the Tether tab that
                             asked, and forgets what it held for a tab when it closes.
                         </td>
@@ -830,7 +832,7 @@
                         <td>Automatic (session storage)</td>
                     </tr>
                     <tr>
-                        <td>Tether access token, to offer seats</td>
+                        <td>Tether access token, to offer seats or renewed during a sync</td>
                         <td>Used for about four minutes; until the next one or the browser closes</td>
                         <td>Automatic (session storage)</td>
                     </tr>
@@ -964,7 +966,7 @@
             </div>
 
             <div class="footer">
-                <p><strong>Effective Date:</strong> December 29, 2026</p>
+                <p><strong>Effective Date:</strong> December 30, 2026</p>
                 <p>
                     <strong>Applicable to:</strong> Tether: Campus Assistant
                     v1.0.2 and above
