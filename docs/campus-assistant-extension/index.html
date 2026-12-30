@@ -188,7 +188,7 @@
 
             <div class="metadata">
                 <p><strong>Last Updated:</strong> December 30, 2026</p>
-                <p><strong>Version:</strong> 1.4.3</p>
+                <p><strong>Version:</strong> 1.4.4</p>
             </div>
 
             <h2>Overview</h2>
@@ -347,6 +347,8 @@
                             <strong>Storage:</strong> Held in memory, for a minute at most in the extension and
                             then in the sign-in page. <strong>Never written to the
                             browser's storage</strong>, and not sent anywhere else.
+                            If the sign-in page loads again later, before you are
+                            in, the extension reads it from Tether again.
                             If the registry refuses a saved login, the extension
                             keeps on your computer the identifier Tether gives that
                             login, not the login, so that it is not tried again:
@@ -390,7 +392,7 @@
                             <strong>Source:</strong> The Tether page where you start a sync, or the page of
                             Tether's network dashboard that the extension opens to
                             find a saved login, to offer a seat, or to renew your
-                            access when it runs out while you sign in during a sync.
+                            access when it runs out while you sign in.
                         </li>
                         <li>
                             <strong>Use:</strong> Authorizes the extension's requests to Tether as you, so
@@ -399,9 +401,10 @@
                         <li>
                             <strong>Storage:</strong> In the extension's session storage, which the browser keeps in memory and clears when it closes. In a sync it is removed when the sign-in tab
                             closes. One obtained to offer seats, or to renew your
-                            access during a sync, is used for about four
-                            minutes and replaced by the next one. For a saved login
-                            it is not kept. It is never written to disk.
+                            access while you sign in, is used for about four
+                            minutes and replaced by the next one. The one a saved
+                            login is first read with is not kept. It is never
+                            written to disk.
                         </li>
                     </ul>
                 </li>
@@ -472,11 +475,10 @@
                         </li>
                         <li>
                             <strong>Sync in progress:</strong> the school's identifiers, the sign-in page's address, the
-                            settings and the time, in session storage until the
-                            sync ends or the tab closes. A
-                            record of the last sync stays on your computer, is
-                            replaced by the next one, and is removed once it is 30
-                            minutes old the next time the extension reads it.
+                            settings and the tab it was started from, in session
+                            storage until the sync ends or the tab closes. Before
+                            version 1.11.0 a record of the last sync also stayed on
+                            your computer; installing 1.11.0 removes it.
                         </li>
                         <li>
                             <strong>Encrypted export in progress:</strong> the grant, which names the school, its RBD codes, the
@@ -485,7 +487,10 @@
                             tab closes.
                         </li>
                         <li>
-                            <strong>Tabs:</strong> which tab you are signing in from, for 15 minutes, in
+                            <strong>Signing in:</strong> which tab you are signing in from, until you are
+                            in or the browser closes; and which school the saved
+                            login typed in is for (Tether's identifiers of it),
+                            until the registry answers or the tab closes. Both in
                             session storage.
                         </li>
                         <li>
@@ -835,7 +840,7 @@
                         <td>Automatic (session storage)</td>
                     </tr>
                     <tr>
-                        <td>Tether access token, to offer seats or renewed during a sync</td>
+                        <td>Tether access token, to offer seats or renewed while you sign in</td>
                         <td>Used for about four minutes; until the next one or the browser closes</td>
                         <td>Automatic (session storage)</td>
                     </tr>
@@ -880,9 +885,9 @@
                         <td>Automatic, or by uninstalling</td>
                     </tr>
                     <tr>
-                        <td>Record of the last sync</td>
-                        <td>Until the next sync, or 30 minutes and the next read, or until the extension is uninstalled</td>
-                        <td>Automatic, or by uninstalling</td>
+                        <td>Which tab you are signing in from, and which school the saved login is for</td>
+                        <td>Until you are in or the browser closes; the school, until the registry answers or the tab closes</td>
+                        <td>Automatic (session storage)</td>
                     </tr>
                     <tr>
                         <td>Your answer to the extension's question</td>
